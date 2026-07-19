@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trắc Nghiệm Ôn Tập</title>
+    <!-- Nhúng font Inter cho giao diện hiện đại, sắc nét -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #e0f2fe;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 35px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(37, 99, 235, 0.1);
+            width: 100%;
+            max-width: 650px;
+            transition: all 0.3s ease;
+        }
+
+        /* Hệ thống nút bấm phong cách hiện đại */
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+
+        .btn.blue {
+            background-color: #2563eb;
+            color: white;
+        }
+
+        .btn.blue:hover {
+            background-color: #1d4ed8;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+        }
+
+        .btn.green {
+            background-color: #10b981;
+            color: white;
+        }
+
+        .btn.green:hover {
+            background-color: #059669;
+        }
+
+        /* Giao diện làm bài trắc nghiệm */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            color: #6b7280;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .back-btn:hover {
+            color: #1f2937;
+        }
+
+        .progress-container {
+            flex-grow: 1;
+            margin-left: 20px;
+            background: #e5e7eb;
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            background: #2563eb;
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .question-box {
+            font-size: 18px;
+            color: #1f2937;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+
+        .answers-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        /* Nút lựa chọn đáp án trắc nghiệm */
+        .answer {
+            background: white;
+            border: 2px solid #e5e7eb;
+            padding: 14px 18px;
+            border-radius: 12px;
+            text-align: left;
+            font-size: 15px;
+            color: #374151;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .answer:hover {
+            border-color: #cbd5e1;
+            background-color: #f8fafc;
+        }
+
+        /* Các trạng thái đúng / sai khi kiểm tra */
+        .answer.correct {
+            border-color: #10b981 !important;
+            background-color: #ecfdf5 !important;
+            color: #065f46 !important;
+            font-weight: 600;
+        }
+
+        .answer.wrong {
+            border-color: #ef4444 !important;
+            background-color: #fef2f2 !important;
+            color: #991b1b !important;
+        }
+
+        .answer.lock {
+            pointer-events: none;
+        }
+
+        .bottom {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        /* Css cho các ô kéo thả */
+        .drop-zone {
+            display: inline-block;
+            min-width: 140px;
+            height: 30px;
+            border-bottom: 2px dashed #2563eb;
+            margin: 0 8px;
+            vertical-align: middle;
+            text-align: center;
+            color: #2563eb;
+            font-weight: bold;
+            transition: all 0.2s ease;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        tr {
+            border-bottom: 1px solid #e5e7eb;
+            transition: background-color 0.3s;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. GIAO DIỆN MENU CHÍNH (CHỌN PHẦN) -->
+    <div id="selectionCard" class="card">
+        <h2 style="text-align: center; color: #2563eb; margin-bottom: 30px; font-size: 24px; font-weight: 700;">Chọn phần thi trắc nghiệm</h2>
+        <div style="display: flex; flex-direction: column; gap: 15px;">
+            <button class="btn blue" onclick="startQuizSection(1)">Phần 1</button>
+            <button class="btn blue" onclick="startQuizSection(2)">Phần 2</button>
+            <button class="btn blue" onclick="startQuizSection(3)">Phần 3</button>
+            <button class="btn blue" onclick="startQuizSection(4)">Phần 4</button>
+        </div>
+    </div>
+
+    <!-- 2. GIAO DIỆN LÀM BÀI TRẮC NGHIỆM -->
+    <div id="quizCard" class="card" style="display: none;">
+        <div class="header">
+            <button class="back-btn" onclick="backToMenu()">
+                ⬅ Quay lại
+            </button>
+            <div class="progress-container">
+                <div id="progressFill" class="progress-fill"></div>
+            </div>
+            <span style="font-size: 14px; font-weight: 600; color: #4b5563; margin-left: 15px;">
+                <span id="currentQuestion">1</span>/<span id="totalQuestion">0</span>
+            </span>
+        </div>
+
+        <div id="questionTitle" class="question-box"></div>
+        <div id="quizWorkspace"></div>
+        <div id="answers" class="answers-container"></div>
+
+        <div class="bottom">
+            <button id="checkBtn" class="btn blue" style="width: auto; padding: 10px 25px; display: none;">Kiểm tra</button>
+            <button id="nextBtn" class="btn green" style="width: auto; padding: 10px 25px; display: none;">Tiếp theo ➔</button>
+        </div>
+    </div>
+
+    <!-- 3. TÊN CREDIT "LÊ XUÂN KHANG" GÓC DƯỚI PHẢI MÀN HÌNH -->
+    <div style="position: fixed; bottom: 15px; right: 15px; text-align: right; font-family: sans-serif; line-height: 1.4; z-index: 999; pointer-events: none; opacity: 0.8;">
+        <div style="font-size: 10px; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.5px;">
+            Phát triển bởi
+        </div>
+        <div style="font-size: 12px; color: #4b5563; font-weight: 600; margin-top: 2px;">
+            Lê Xuân Khang
+        </div>
+    </div>
+
+    <!-- NHÚNG FILE DỮ LIỆU CÂU HỎI VÀ LOGIC XỬ LÝ -->
+    <script src="questions.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

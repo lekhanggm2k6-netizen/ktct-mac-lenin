@@ -1,0 +1,324 @@
+/* ===========================
+   QUIZ STYLE
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:'Be Vietnam Pro',sans-serif;
+
+    background:linear-gradient(135deg,#dbeafe,#bfdbfe,#93c5fd);
+
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:25px;
+}
+
+
+.container{
+
+    width:100%;
+    max-width:900px;
+
+}
+
+
+.card{
+
+    background:white;
+
+    border-radius:22px;
+
+    padding:35px;
+
+    box-shadow:0 20px 60px rgba(0,0,0,.15);
+
+}
+
+
+.top{
+
+    margin-bottom:35px;
+
+}
+
+
+.progress-text{
+
+    text-align:right;
+
+    font-size:18px;
+
+    font-weight:700;
+
+    margin-bottom:12px;
+
+    color:#2563eb;
+
+}
+
+
+.progress-bar{
+
+    width:100%;
+
+    height:12px;
+
+    background:#e5e7eb;
+
+    border-radius:50px;
+
+    overflow:hidden;
+
+}
+
+
+#progressFill{
+
+    width:0%;
+
+    height:100%;
+
+    background:linear-gradient(to right,#3b82f6,#2563eb);
+
+    transition:.35s;
+
+}
+
+
+.question-area{
+
+    margin-bottom:35px;
+
+}
+
+
+#questionTitle{
+
+    font-size:28px;
+
+    line-height:1.6;
+
+    color:#1f2937;
+
+    font-weight:700;
+
+}
+
+
+.answers{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+}
+
+
+.answer{
+
+    width:100%;
+
+    padding:18px 22px;
+
+    border-radius:16px;
+
+    border:2px solid #d1d5db;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+    background:white;
+
+    font-size:18px;
+
+    text-align:left;
+
+    font-family:'Be Vietnam Pro',sans-serif;
+
+}
+
+
+.answer:hover{
+
+    transform:translateY(-2px);
+
+    border-color:#3b82f6;
+
+    box-shadow:0 8px 20px rgba(59,130,246,.15);
+
+}
+
+
+.answer.correct{
+
+    background:#16a34a;
+
+    color:white;
+
+    border-color:#16a34a;
+
+}
+
+
+.answer.wrong{
+
+    background:#ef4444;
+
+    color:white;
+
+    border-color:#ef4444;
+
+}
+
+
+.answer.lock{
+
+    pointer-events:none;
+
+}
+
+
+.bottom{
+
+    margin-top:35px;
+
+    display:flex;
+
+    justify-content:flex-end;
+
+}
+
+
+.btn{
+
+    border:none;
+
+    padding:14px 32px;
+
+    border-radius:14px;
+
+    font-size:18px;
+
+    cursor:pointer;
+
+    color:white;
+
+    font-weight:700;
+
+    transition:.25s;
+
+}
+
+
+.btn:hover{
+
+    transform:scale(1.04);
+
+}
+
+
+.green{
+
+    background:#16a34a;
+
+}
+
+
+.blue{
+
+    background:#2563eb;
+
+}
+
+
+/* ======================
+PHONE
+====================== */
+
+@media(max-width:768px){
+
+.card{
+
+padding:22px;
+
+}
+
+#questionTitle{
+
+font-size:22px;
+
+}
+
+.answer{
+
+font-size:16px;
+
+padding:15px;
+
+}
+
+.btn{
+
+width:100%;
+
+}
+
+.bottom{
+
+justify-content:center;
+
+}
+
+}
+/* Thêm vào cuối file style.css */
+#selectionCard .btn {
+    transition: all 0.2s ease-in-out;
+}
+#selectionCard .btn:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2);
+}
+/* Responsive cho ô kéo thả */
+.drop-zone {
+    background-color: #f3f4f6;
+    border-radius: 4px;
+    padding: 2px 8px;
+    transition: all 0.3s ease;
+}
+
+.drop-zone:hover {
+    background-color: #e0f2fe;
+}
+
+/* Hiệu ứng chọn dòng Đúng/Sai */
+tr {
+    transition: background-color 0.3s ease;
+}
+
+/* Đảm bảo giao diện hiển thị đẹp trên cả mobile */
+@media (max-width: 600px) {
+    .card {
+        padding: 20px 15px !important;
+        margin: 10px;
+    }
+    h2#questionTitle {
+        font-size: 18px !important;
+    }
+    .drop-zone {
+        min-width: 100px !important;
+        font-size: 14px;
+    }
+}
